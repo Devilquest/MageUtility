@@ -341,8 +341,8 @@ function MageUtility.UI:UpdateButtonState(button)
         button.disabled:Hide()
         button.isDisabled = false
         
-    elseif status == "not_learned" or status == "no_reagent" then
-        -- Not learned or missing reagent - show as disabled
+    elseif status == "not_learned" or status == "no_reagent" or status == "no_mana" or status == "in_combat" then
+        -- Not learned, missing reagent, not enough mana, or in combat - show as disabled
         button:SetAlpha(0.4)
         button:Enable()
         button.disabled:Show()
@@ -376,11 +376,12 @@ end
 
 -- Handle button hover (show tooltip)
 function MageUtility.UI:OnButtonEnter(button)
-    if not button.spellData then
+    if not button.spellData or not button.module then
         return
     end
     
     local spell = button.spellData
+    local status = button.module:GetStatus(button.spellData)
     
     -- Find spell in spellbook to show original tooltip
     local spellID = nil
@@ -401,6 +402,19 @@ function MageUtility.UI:OnButtonEnter(button)
         -- Show original spell tooltip from spellbook
         GameTooltip:SetOwner(button, "ANCHOR_RIGHT")
         GameTooltip:SetSpell(spellID, BOOKTYPE_SPELL)
+        
+        -- Add additional info for disabled states
+        if status == "no_mana" then
+            GameTooltip:AddLine(" ")
+            GameTooltip:AddLine("|c" .. Colors.RED .. "Not enough mana|r", 1, 0, 0)
+        elseif status == "in_combat" then
+            GameTooltip:AddLine(" ")
+            GameTooltip:AddLine("|c" .. Colors.RED .. "Cannot use in combat|r", 1, 0, 0)
+        elseif status == "no_reagent" then
+            GameTooltip:AddLine(" ")
+            GameTooltip:AddLine("|c" .. Colors.RED .. "Missing reagent|r", 1, 0, 0)
+        end
+        
         GameTooltip:Show()
     else
         -- Spell not learned, show custom tooltip

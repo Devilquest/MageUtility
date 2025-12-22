@@ -2,7 +2,7 @@
 -- Main addon initialization and event handling
 
 local ADDON_NAME = "Mage Utility"
-local ADDON_VERSION = "1.1.0"
+local ADDON_VERSION = "1.2.0"
 
 if not MageUtility then
     MageUtility = {}
@@ -19,6 +19,12 @@ MageUtility.Colors = {
 MageUtility.Reagents = {
     TELEPORT_RUNE = {id = 17031, name = "Rune of Teleportation", count = 1},
     PORTAL_RUNE = {id = 17032, name = "Rune of Portals", count = 1}
+}
+
+-- Mana cost constants
+MageUtility.ManaCosts = {
+    TELEPORT = 120,
+    PORTAL = 850
 }
 
 -- Window close behavior constants
@@ -120,6 +126,16 @@ function MageUtility:HasReagent(itemID, count)
     return totalCount >= count, totalCount
 end
 
+-- Get current player mana
+function MageUtility:GetCurrentMana()
+    return UnitMana("player")
+end
+
+-- Check if player is in combat
+function MageUtility:IsInCombat()
+    return UnitAffectingCombat("player")
+end
+
 -- Cast spell by name
 function MageUtility:CastSpell(spellName)
     CastSpellByName(spellName)
@@ -137,6 +153,26 @@ local function OnEvent()
         if MageUtility.UI and MageUtility.UI.frame and MageUtility.UI.frame:IsVisible() then
             MageUtility.UI:RefreshAllButtons()
         end
+        
+    elseif event == "UNIT_MANA" then
+        -- Update buttons when mana changes
+        if arg1 == "player" then
+            if MageUtility.UI and MageUtility.UI.frame and MageUtility.UI.frame:IsVisible() then
+                MageUtility.UI:RefreshAllButtons()
+            end
+        end
+        
+    elseif event == "PLAYER_REGEN_DISABLED" then
+        -- Entered combat
+        if MageUtility.UI and MageUtility.UI.frame and MageUtility.UI.frame:IsVisible() then
+            MageUtility.UI:RefreshAllButtons()
+        end
+        
+    elseif event == "PLAYER_REGEN_ENABLED" then
+        -- Left combat
+        if MageUtility.UI and MageUtility.UI.frame and MageUtility.UI.frame:IsVisible() then
+            MageUtility.UI:RefreshAllButtons()
+        end
     end
 end
 
@@ -144,6 +180,9 @@ end
 eventFrame:RegisterEvent("ADDON_LOADED")
 eventFrame:RegisterEvent("PLAYER_ENTERING_WORLD")
 eventFrame:RegisterEvent("BAG_UPDATE")
+eventFrame:RegisterEvent("UNIT_MANA")
+eventFrame:RegisterEvent("PLAYER_REGEN_DISABLED")
+eventFrame:RegisterEvent("PLAYER_REGEN_ENABLED")
 eventFrame:SetScript("OnEvent", OnEvent)
 
 -- Slash commands
