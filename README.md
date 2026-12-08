@@ -1,52 +1,81 @@
+<div align="center">
+
 # Mage Utility
 
-A lightweight and intuitive addon for World of Warcraft Vanilla 1.12 that consolidates Mage teleports, portals, and mana gems into a single, efficient interface.
+**Mage teleport, portal, and mana gem interface for World of Warcraft Vanilla 1.12.**
 
-![Version](https://img.shields.io/badge/version-1.2.0-blue.svg)
-![WoW Version](https://img.shields.io/badge/wow-1.12.x-orange.svg)
-![Class](https://img.shields.io/badge/class-Mage-69ccf0.svg)
+[![Version](https://img.shields.io/badge/version-1.2.0-blue.svg)](#changelog)
+[![License: MIT](https://img.shields.io/badge/License-MIT-f59e0b.svg)](LICENSE)
+![WoW Version](https://img.shields.io/badge/WoW-1.12.x-orange.svg)
+![Class](https://img.shields.io/badge/Class-Mage-69ccf0.svg)
 
-## Features
+</div>
 
-- **Organized Interface**: All teleports, portals, and mana gems displayed in a clean, sectioned window
-- **Rune Counter**: Real-time display of available teleportation and portal runes
-- **Smart Spell Validation**: Buttons are automatically disabled if:
-  - The spell is not learned
-  - You have insufficient reagents (shows "0" counter)
-  - You lack sufficient mana to cast the spell
-  - You are in combat (teleports and portals only)
-  - Real-time updates as your mana changes or combat status shifts
-- **Smart Behavior**: 
-  - Configurable window closing behavior via constants in `MageUtility.lua`
-  - By default: Window closes after casting teleports/portals, remains open for mana gems
-  - Easy customization: Change `MageUtility.CloseOnCast` values to control each spell type
-- **Enhanced Tooltips**: Display specific error messages for disabled spells (no mana, in combat, missing reagent)
-- **Dynamic Width**: Window automatically adjusts its width based on the number of spells available
-- **Per-Character Settings**: Window position is saved individually for each character
-- **Faction Detection**: Automatically displays only spells relevant to your faction (Alliance/Horde)
+---
+
+## Table of Contents
+- [About the Project](#about-the-project)
+- [Key Features](#key-features)
+- [Installation](#installation)
+- [Usage](#usage)
+- [Default Spells](#default-spells)
+- [Customization](#customization)
+- [Technical Details](#technical-details)
+- [File Structure](#file-structure)
+- [Troubleshooting](#troubleshooting)
+- [Requirements](#requirements)
+- [Known Limitations](#known-limitations)
+- [Credits & Contact](#credits-and-contact)
+- [Changelog](#changelog)
+- [License](#license)
+
+---
+
+## About the Project
+
+Mage Utility is a standalone World of Warcraft Vanilla (1.12.x) addon that consolidates Mage teleports, portals, and mana gems into a single sectioned interface. It validates spell availability in real time against learned spells, reagents in bags, current mana, and combat state.
+
+---
+
+## Key Features
+- **Organized Interface**: Displays all teleports, portals, and mana gems in a sectioned window.
+- **Rune Counter**: Shows real-time counts of available teleportation and portal runes.
+- **Spell Validation**: Disables buttons when:
+  - The spell is not learned.
+  - Reagents are insufficient (displays a `"0"` counter).
+  - Current mana is insufficient to cast the spell.
+  - The character is in combat (teleports and portals only).
+  - Updates dynamically as mana changes or combat status shifts.
+- **Configurable Window Closing**:
+  - Configurable window closing behavior via constants in `MageUtility.lua`.
+  - Default behavior: closes after casting teleports and portals, remains open for mana gems.
+  - Controlled per spell type through `MageUtility.CloseOnCast`.
+- **Status Tooltips**: Displays specific reasons for disabled spells (missing mana, in combat, missing reagent).
+- **Dynamic Width**: Adjusts window width based on the number of spells available in each section.
+- **Per-Character Settings**: Saves window position individually for each character.
+- **Faction Detection**: Displays only spells matching the character's faction (Alliance or Horde).
+
+---
 
 ## Installation
 
 ### Method 1: Direct Download (Recommended)
-
-1. Click the green **`<> Code`** button at the top of this page
-2. Select **Download ZIP**
-3. Extract the ZIP file
-4. Rename the folder from `MageUtility-main` to `MageUtility` (if needed)
-5. Move the `MageUtility` folder to `World of Warcraft/Interface/AddOns/`
-6. Restart WoW or type `/reload` in-game
+1. Click the **`<> Code`** button at the top of the repository page.
+2. Select **Download ZIP**.
+3. Extract the ZIP file.
+4. Rename the folder from `MageUtility-main` to `MageUtility` (if needed).
+5. Move the `MageUtility` folder to `World of Warcraft/Interface/AddOns/`.
+6. Restart WoW or type `/reload` in-game.
 
 ### Method 2: Git Clone
-
-Navigate to your WoW installation folder's `Interface/AddOns/` directory and run:
+Navigate to the WoW installation folder's `Interface/AddOns/` directory and run:
 ```bash
-git clone https://github.com/YourUsername/MageUtility.git
+git clone https://github.com/Devilquest/MageUtility.git
 ```
 
 ### Verification
-
-After installation, your folder structure should look like this:
-```
+After installation, the folder structure should match:
+```text
 World of Warcraft/
 └── Interface/
     └── AddOns/
@@ -62,42 +91,44 @@ World of Warcraft/
 ```
 
 **Common Issues:**
-- ❌ `AddOns/MageUtility-main/MageUtility/` (too nested)
-- ✅ `AddOns/MageUtility/` (correct!)
+- **Incorrect (too nested)**: `AddOns/MageUtility-main/MageUtility/`
+- **Correct**: `AddOns/MageUtility/`
+
+---
 
 ## Usage
 
 ### Commands
+- `/mage` or `/mu`: Toggle the Mage Utility window.
 
-- `/mage` or `/mu` - Toggle the Mage Utility window
-
-**Tip:** Create a macro with `/mage` and drag it to your action bar for quick access!
+*Tip: Create a macro containing `/mage` and drag it to an action bar for quick access.*
 
 ### Interface Controls
 
 The window displays three sections:
-
-1. **Teleports** - Quick access to all learned teleportation spells
-2. **Portals** - All portal spells with rune counter
-3. **Mana Gems** - Conjure mana gems of all available types
+1. **Teleports**: All learned teleportation spells.
+2. **Portals**: All portal spells with rune counters.
+3. **Mana Gems**: Conjure Mana Gem spells of all available types.
 
 **Button Interactions:**
-- **Left Click**: Cast the spell
-- **Hover**: Display original game tooltip with spell information and status messages
-- **Drag Title Bar**: Move the window (position is saved per character)
+- **Left Click**: Cast the spell.
+- **Hover**: Display the native game tooltip with spell information and status messages.
+- **Drag Title Bar**: Move the window (position is saved per character).
 
-Each button shows:
-- Spell icon with the original game tooltip on hover
-- Reagent counter (bottom-right corner) for teleports and portals
-- Disabled state (grayed out) when spell cannot be cast
-- Status messages in tooltip explaining why a spell is disabled
+Each button displays:
+- Spell icon with the native game tooltip on hover.
+- Reagent counter (bottom-right corner) for teleports and portals.
+- Disabled state (grayed out) when the spell cannot be cast.
+- Status messages in the tooltip explaining why a spell is disabled.
 
 **Spell Validation:**
-Buttons are automatically disabled if:
-- The spell is not learned
-- You have insufficient reagents (shows "0" counter)
-- You don't have enough mana to cast the spell
-- You are in combat (for teleports and portals only)
+Buttons are disabled if:
+- The spell is not learned.
+- Reagents are insufficient (displays `"0"` counter).
+- Current mana is below the spell's required mana cost.
+- The character is in combat (teleports and portals only).
+
+---
 
 ## Default Spells
 
@@ -114,16 +145,17 @@ Buttons are automatically disabled if:
 - [Teleport: Undercity](https://www.wowhead.com/classic/spell=3563) / [Portal: Undercity](https://www.wowhead.com/classic/spell=11418)
 
 ### Mana Gems (Both Factions)
-- [Mana Agate](https://www.wowhead.com/classic/spell=759) (Level 28) - 530 mana
-- [Mana Jade](https://www.wowhead.com/classic/spell=3552) (Level 38) - 800 mana
-- [Mana Citrine](https://www.wowhead.com/classic/spell=10053) (Level 48) - 1130 mana
-- [Mana Ruby](https://www.wowhead.com/classic/spell=10054) (Level 58) - 1470 mana
+- [Mana Agate](https://www.wowhead.com/classic/spell=759) (Level 28, 530 mana)
+- [Mana Jade](https://www.wowhead.com/classic/spell=3552) (Level 38, 800 mana)
+- [Mana Citrine](https://www.wowhead.com/classic/spell=10053) (Level 48, 1130 mana)
+- [Mana Ruby](https://www.wowhead.com/classic/spell=10054) (Level 58, 1470 mana)
+
+---
 
 ## Customization
 
 ### Window Close Behavior
-
-You can control whether the window closes after casting spells by editing `MageUtility.lua`:
+Control whether the window closes after casting spells by editing `MageUtility.lua`:
 
 ```lua
 -- Window close behavior constants
@@ -135,21 +167,18 @@ MageUtility.CloseOnCast = {
 ```
 
 **Default Behavior:**
-- **Teleports**: Window closes (useful for quick travel)
-- **Portals**: Window closes (useful for quick portal creation)
-- **Mana Gems**: Window stays open (useful for conjuring multiple gems quickly)
+- **Teleports**: Window closes after casting.
+- **Portals**: Window closes after casting.
+- **Mana Gems**: Window stays open (useful for conjuring multiple gems in sequence).
 
 **Example Use Cases:**
-- Set all to `false` if you want the window to always stay open
-- Set `MANAGEMS = true` if you only conjure one gem at a time
-- Mix and match based on your playstyle!
+- Set all values to `false` to keep the window open after every cast.
+- Set `MANAGEMS = true` when conjuring only one gem at a time.
 
 ### Mana Cost Configuration
-
-The addon tracks mana costs to prevent casting spells when you don't have enough mana. There are two ways mana costs are defined:
+The addon tracks mana costs to disable spells when current mana is insufficient. Mana costs can be defined in two ways:
 
 #### Shared Mana Costs (Teleports & Portals)
-
 Teleports and portals use **shared constants** defined in `MageUtility.lua`:
 
 ```lua
@@ -160,7 +189,7 @@ MageUtility.ManaCosts = {
 }
 ```
 
-These constants are then referenced in each spell:
+These constants are referenced in each spell entry:
 ```lua
 -- In Teleports.lua or Portals.lua
 {
@@ -171,12 +200,11 @@ These constants are then referenced in each spell:
 }
 ```
 
-**To change all teleport costs:** Edit `TELEPORT` value in `MageUtility.lua`  
-**To change all portal costs:** Edit `PORTAL` value in `MageUtility.lua`
+- **To change all teleport costs**: Edit the `TELEPORT` value in `MageUtility.lua`.
+- **To change all portal costs**: Edit the `PORTAL` value in `MageUtility.lua`.
 
 #### Individual Mana Costs (Mana Gems)
-
-Mana Gems have **individual costs** defined directly in each spell data in `ManaGems.lua`:
+Mana Gems define **individual costs** in each spell entry in `Modules/ManaGems.lua`:
 
 ```lua
 MageUtility.ManaGems.Data = {
@@ -203,11 +231,10 @@ MageUtility.ManaGems.Data = {
 }
 ```
 
-**To change a specific gem's cost:** Edit the `manaCost` value directly in that gem's data.
+**To change a specific gem's cost**: Edit the `manaCost` value in that gem's entry.
 
 #### Adding Mana Costs to Custom Spells
-
-When adding new spells, you can use either approach:
+When adding custom spells, either approach works:
 
 **Option 1: Use a shared constant (recommended for spell groups)**
 ```lua
@@ -215,10 +242,10 @@ When adding new spells, you can use either approach:
 MageUtility.ManaCosts = {
     TELEPORT = 120,
     PORTAL = 850,
-    MY_CUSTOM_SPELL = 500  -- Your new constant
+    MY_CUSTOM_SPELL = 500  -- New constant
 }
 
--- Then reference it in your spell
+-- Then reference it in the spell entry
 {
     name = "My Custom Spell",
     icon = "Interface\\Icons\\Spell_custom",
@@ -231,15 +258,14 @@ MageUtility.ManaCosts = {
 {
     name = "My Unique Spell",
     icon = "Interface\\Icons\\Spell_unique",
-    manaCost = 650  -- Directly specified
+    manaCost = 650  -- Specified inline
 }
 ```
 
-**Note:** The `manaCost` field is optional. If omitted, the spell won't check for mana requirements.
+*Note: The `manaCost` field is optional. If omitted, mana validation is skipped for that spell.*
 
 ### Adding New Spells
-
-The addon is designed to be easily extensible. You can add new spells by editing the data files located in the `Modules/` directory.
+Add new spells by editing the data files in `Modules/`:
 
 #### Adding a New Teleport
 Edit `Modules/Teleports.lua`:
@@ -249,12 +275,13 @@ Alliance = {
     {
         name = "Teleport: Moonglade",
         icon = "Interface\\Icons\\Spell_arcane_teleportmoonglade",
-        reagent = MageUtility.Reagents.TELEPORT_RUNE,  -- Recommended: use predefined constant
-        manaCost = MageUtility.ManaCosts.TELEPORT  -- Uses shared constant (120 mana)
+        reagent = MageUtility.Reagents.TELEPORT_RUNE,  -- Recommended: predefined constant
+        manaCost = MageUtility.ManaCosts.TELEPORT      -- Shared constant (120 mana)
     }
 }
 ```
-**Alternative:** You can also define the reagent inline:
+
+**Alternative (inline reagent):**
 ```lua
 Alliance = {
     -- Existing teleports...
@@ -279,12 +306,13 @@ Horde = {
     {
         name = "Portal: Silvermoon",
         icon = "Interface\\Icons\\Spell_arcane_portalsilvermoon",
-        reagent = MageUtility.Reagents.PORTAL_RUNE,  -- Recommended: use predefined constant
-        manaCost = MageUtility.ManaCosts.PORTAL  -- Uses shared constant (850 mana)
+        reagent = MageUtility.Reagents.PORTAL_RUNE,  -- Recommended: predefined constant
+        manaCost = MageUtility.ManaCosts.PORTAL      -- Shared constant (850 mana)
     }
 }
 ```
-**Alternative:** You can also define the reagent inline:
+
+**Alternative (inline reagent):**
 ```lua
 Horde = {
     -- Existing portals...
@@ -302,7 +330,6 @@ Horde = {
 ```
 
 #### Adding a New Mana Gem
-
 Edit `Modules/ManaGems.lua`:
 ```lua
 MageUtility.ManaGems.Data = {
@@ -316,131 +343,149 @@ MageUtility.ManaGems.Data = {
 ```
 
 **Predefined Reagents** (available in `MageUtility.lua`):
-- `MageUtility.Reagents.TELEPORT_RUNE` - Rune of Teleportation (ID: 17031)
-- `MageUtility.Reagents.PORTAL_RUNE` - Rune of Portals (ID: 17032)
-
-Using predefined constants is recommended for consistency and easier maintenance.
+- `MageUtility.Reagents.TELEPORT_RUNE`: Rune of Teleportation (ID `17031`)
+- `MageUtility.Reagents.PORTAL_RUNE`: Rune of Portals (ID `17032`)
 
 **Field Explanations:**
-- **name**: The exact spell name as shown in your spellbook (case-sensitive)
-- **icon**: The game texture path for the spell icon
-  - Look at existing examples in `Modules/` files for the correct format
-  - Icon names can be found on [Wowhead Classic](https://www.wowhead.com/classic/) - check the spell's page and look for the icon file name
-  - Common path format: `Interface\\Icons\\Spell_arcane_teleportironforge`
-  - Use double backslashes `\\` in the path
-  - Icon paths are not case-sensitive in Vanilla, but use the exact name from Wowhead for consistency
-- **reagent** (optional):
-  - **id**: The item ID from Wowhead (found in URL: `wowhead.com/classic/item=17031`)
-  - **name**: The readable item name for tooltip display
-  - **count**: How many reagents are consumed per spell cast
-- **manaCost** (optional):
-  - For Teleports/Portals: Use `MageUtility.ManaCosts.TELEPORT` or `MageUtility.ManaCosts.PORTAL`
-  - For Mana Gems: Specify the exact mana cost as a number
-  - If omitted, no mana validation will be performed for that spell
+- **`name`**: Exact spell name as shown in the spellbook (case-sensitive).
+- **`icon`**: Game texture path for the spell icon.
+  - Check existing entries in `Modules/` for format examples.
+  - Icon names can be found on [Wowhead Classic](https://www.wowhead.com/classic/) on the spell's page.
+  - Common path format: `Interface\\Icons\\Spell_arcane_teleportironforge` (use double backslashes `\\`).
+  - Icon paths are case-insensitive in Vanilla, though exact Wowhead casing is recommended for consistency.
+- **`reagent`** (optional):
+  - **`id`**: Item ID from Wowhead (`wowhead.com/classic/item=17031`).
+  - **`name`**: Readable item name for tooltip display.
+  - **`count`**: Number of reagents consumed per cast.
+- **`manaCost`** (optional):
+  - For Teleports/Portals: use `MageUtility.ManaCosts.TELEPORT` or `MageUtility.ManaCosts.PORTAL`.
+  - For Mana Gems: specify the numeric mana cost.
+  - If omitted, no mana validation is performed for that spell.
 
 **Notes:**
-- The spell name must exactly match the in-game spellbook name (including colons and capitalization).
-- `icon` should use a valid texture path from the WoW client.
-- Reagent info is optional for conjured or reagent-free spells (like mana gems).
-- The window width automatically adjusts to accommodate additional spells in each section.
+- Spell names must match the in-game spellbook name exactly (including colons and capitalization).
+- `icon` must reference a valid texture path from the WoW client.
+- Reagent info is optional for conjured or reagent-free spells (such as mana gems).
+- Window width adjusts to accommodate additional spells in each section.
+
+---
 
 ## Technical Details
+- **Dynamic Width Calculation**: Computes window width based on the section with the most spells (`max_buttons * 50 + padding`).
+- **Per-Character Storage**: Uses `SavedVariablesPerCharacter` (`MageUtility_Config`) to store window position independently per character.
+- **Event-Driven Bag Scanning**: Updates reagent counts on `BAG_UPDATE` events.
+- **Real-Time Mana Tracking**: Updates mana availability on `UNIT_MANA` events.
+- **Combat Detection**: Uses `PLAYER_REGEN_DISABLED` and `PLAYER_REGEN_ENABLED` events to track combat state.
+- **No Cooldown Tracking**: Omitted because these spells have no cooldowns in Vanilla.
+- **Native Tooltips**: Displays native in-game spell tooltips via spellbook lookup using `GetSpellID()`.
+- **Status Messages**: Tooltips append specific reasons when a spell is disabled.
 
-- **Dynamic Width Calculation**: The window width is calculated based on the section with the most spells (formula: `max_buttons * 50 + padding`)
-- **Per-Character Storage**: Uses `SavedVariablesPerCharacter` to store window position independently for each character
-- **Efficient Bag Scanning**: Reagent counts are updated on `BAG_UPDATE` events to minimize performance impact
-- **Real-time Mana Tracking**: Mana availability updates on `UNIT_MANA` events
-- **Combat Detection**: Uses `PLAYER_REGEN_DISABLED` and `PLAYER_REGEN_ENABLED` events to track combat state
-- **No Cooldown Tracking**: Simplified code as these spells have no cooldowns in Vanilla
-- **Original Tooltips**: Displays the authentic in-game spell tooltips via spellbook lookup using `GetSpellID()`
-- **Enhanced Status Messages**: Tooltips show specific reasons why spells are disabled
+---
 
 ## File Structure
-```
+
+```text
 MageUtility/
-├── MageUtility.toc          # Addon manifest (defines load order)
-├── MageUtility.lua           # Core initialization and utilities
+├── MageUtility.toc      Addon manifest (defines load order)
+├── MageUtility.lua      Core initialization and utilities
 ├── Modules/
-│   ├── Portals.lua          # Portal spell definitions
-│   ├── Teleports.lua        # Teleport spell definitions
-│   └── ManaGems.lua         # Mana gem spell definitions
+│   ├── Portals.lua      Portal spell definitions
+│   ├── Teleports.lua    Teleport spell definitions
+│   └── ManaGems.lua     Mana gem spell definitions
 └── UI/
-    └── MainFrame.lua        # UI rendering and interaction logic
+    └── MainFrame.lua    UI rendering and interaction logic
 ```
+
+---
 
 ## Troubleshooting
 
-**The window doesn't appear:**
-- Check if the addon is enabled in the AddOns menu at character selection
-- Try `/reload` to refresh the UI
-- Verify the folder structure is correct: `Interface/AddOns/MageUtility/`
+**The window does not appear:**
+- Check if the addon is enabled in the AddOns menu at character selection.
+- Run `/reload` to refresh the UI.
+- Verify the folder structure: `Interface/AddOns/MageUtility/`.
 
 **Buttons are grayed out:**
-- Make sure you've learned the spell from your class trainer
-- Check if you have [Rune of Teleportation](https://www.wowhead.com/classic/item=17031) or [Rune of Portals](https://www.wowhead.com/classic/item=17032) in your bags
-- Verify you have enough mana to cast the spell
-- Ensure you're not in combat (for teleports and portals)
-- Verify you're the correct level for the spell (see level requirements above)
-- Hover over the button to see the specific reason in the tooltip
+- Confirm the spell has been learned from a class trainer.
+- Check for [Rune of Teleportation](https://www.wowhead.com/classic/item=17031) or [Rune of Portals](https://www.wowhead.com/classic/item=17032) in bags.
+- Verify sufficient mana to cast the spell.
+- Confirm the character is out of combat (for teleports and portals).
+- Verify character level requirements (see Default Spells above).
+- Hover over the button to read the specific disable reason in the tooltip.
 
 **Window position resets:**
-- The position is saved per character in `SavedVariables`
-- Make sure you exit the game properly (not Alt+F4) to save settings
-- The `/reload` command will reload but keep your saved position
+- Position is saved per character in `SavedVariables`.
+- Exit the game properly (avoid `Alt+F4`) to save settings to disk.
+- `/reload` preserves the saved position.
 
-**Reagent counter shows "0" but I have runes:**
-- Try closing and reopening your bags to trigger a `BAG_UPDATE` event
-- Type `/reload` to force a reagent count refresh
+**Reagent counter shows `"0"` despite having runes:**
+- Close and reopen bags to trigger a `BAG_UPDATE` event.
+- Run `/reload` to force a reagent count refresh.
 
-**Buttons don't update when my mana changes:**
-- Make sure the window is open when your mana changes
-- Try `/reload` if the issue persists
-- Check that you're running WoW 1.12.x (the addon uses `UNIT_MANA` events)
+**Buttons do not update when mana changes:**
+- Keep the window open when mana changes (`UNIT_MANA` updates run while visible).
+- Run `/reload` if the issue persists.
+- Confirm World of Warcraft 1.12.x is running (`UNIT_MANA` event support).
+
+---
 
 ## Requirements
+- **Game Version**: World of Warcraft 1.12.x (Vanilla).
+- **Dependencies**: None (standalone addon).
 
-- **Game Version**: World of Warcraft 1.12.x (Vanilla)
-- **Dependencies**: None (standalone addon)
+---
 
 ## Known Limitations
+- Compatible only with World of Warcraft Vanilla 1.12.x.
+- Spell names must match exact spellbook spelling and capitalization.
+- Icons must use valid texture paths from the game client.
+- Does not support spell ranks or alternative versions.
 
-- Only works with WoW Vanilla 1.12.x
-- Spell names must match exactly as they appear in the spellbook
-- Icons must use valid texture paths from the game client
-- Does not support spell ranks or alternative versions
+---
 
-<br>
+## Credits & Contact <a id="credits-and-contact"></a>
+
+### Authors
+- **Devilquest** - *Lead Developer* - [@devilquest](https://github.com/devilquest)
+
+### Related Projects
+- **[RaidConsumableChecker](https://github.com/Devilquest/RaidConsumableChecker)**: WoW 1.12 raid consumable tracker with inventory counts and buff timers.
+- **[VendorPriceScan](https://github.com/Devilquest/VendorPriceScan)**: WoW 1.12 addon for scanning and storing item vendor prices.
+- **[AHPriceChecker](https://github.com/Devilquest/AHPriceChecker)**: WoW 1.12 addon that highlights Auction House buyouts below vendor sell price.
+- **[AHPriceMemory](https://github.com/Devilquest/AHPriceMemory)**: WoW 1.12 addon that remembers and auto-fills Auction House prices per item and stack size.
 
 ---
 
 ## Changelog
 
-### v1.2.0
-- **Mana Cost Validation**: Buttons now disable when you lack sufficient mana
-- **Combat Detection**: Teleports and portals are disabled during combat
-- **Real-time Updates**: Spell availability updates dynamically with mana changes and combat state
-- **Enhanced Tooltips**: Added specific error messages for disabled spells (no mana, in combat, missing reagent)
-- **New Events**: Added `UNIT_MANA`, `PLAYER_REGEN_DISABLED`, and `PLAYER_REGEN_ENABLED` event handling
-- **Mana Cost Configuration**: Added `MageUtility.ManaCosts` constants for easier customization
-- **Improved User Feedback**: Visual and tooltip feedback for all spell status conditions
+### [1.2.0]
+- **Added**: Real-time mana and combat validation.
+  - **Mana cost validation**: Buttons disable when current mana is below the configured `manaCost`, with centralized `MageUtility.ManaCosts` constants.
+  - **Combat detection**: Teleports and portals disable during combat via `PLAYER_REGEN_DISABLED` and `PLAYER_REGEN_ENABLED`.
+  - **Real-time event updates**: Spell availability updates dynamically on `UNIT_MANA` and combat state transitions.
+  - **Status tooltips**: Added specific tooltip messages for disabled spells (no mana, in combat, missing reagent).
 
-### v1.1.0
-- Added configurable window close behavior via `MageUtility.CloseOnCast` constants
-- Users can now customize whether the window closes after casting Teleports, Portals, or Mana Gems
-- Improved code maintainability with centralized configuration
+### [1.1.0]
+- **Added**: Configurable window close behavior.
+  - **Close-on-cast constants**: Added `MageUtility.CloseOnCast` in `MageUtility.lua` to control window closure independently for Teleports, Portals, and Mana Gems.
 
-### v1.0.0
-- Initial release
-- Support for all Vanilla teleports and portals (Alliance & Horde)
-- Mana gem conjuration interface
-- Real-time reagent tracking
-- Per-character saved window positions
-- Dynamic window width adjustment
-
-<br>
+### [1.0.0]
+- **Added**: Initial release.
+  - **Sectioned Mage interface**: Support for Vanilla Alliance and Horde teleports, portals, and mana gem conjuration.
+  - **Reagent and layout support**: Real-time reagent tracking, per-character saved window positions, and dynamic window width adjustment.
 
 ---
-## :heart:Donations
+
+## License
+This project is licensed under the [MIT License](LICENSE).
+
+Copyright &copy; 2025 Devilquest.
+
+---
+
+## Donations
 **Donations are always greatly appreciated. Thank you for your support!**
 
+<div align="center">
 <a href="https://www.buymeacoffee.com/devilquest" target="_blank"><img src="https://i.imgur.com/RHHFQWs.png" alt="Buy Me A Dinosaur"></a>
+</div>
